@@ -106,7 +106,20 @@ window.PORTFOLIO = {
         "title": "R201 TP10 : IPv6",
         "pdf": "assets/pdf/but1/R201_TP10_IPv6.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Dans le projet, j'ai configuré la sortie Internet du réseau CFAN sur le routeur Cisco C927 : un NAT overload (PAT) pour toute la plage 192.168.64.0/20 derrière l'adresse 10.4.1.1, et des NAT statiques pour publier le serveur web (TCP 80) et le serveur de téléphonie (UDP 5060 et ports RTP).",
+       "proofs": [
+        {
+         "title": "Configurations Cisco du réseau CFAN",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Configurations_Cisco.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC11.03",
@@ -156,7 +169,20 @@ window.PORTFOLIO = {
         "title": "SAÉ 1.2 : Maquette réseau d'entreprise (Packet Tracer)",
         "pdf": "assets/pdf/but1/SAE12_Maquette_Reseau.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "J'étais responsable de la conception du réseau de notre société (CFAN) : 9 VLAN (41 à 49) en /24, un switch cœur de niveau 3 qui fait le routage inter-VLAN, trois switchs d'accès reliés par EtherChannel LACP (2 câbles par lien), Rapid-PVST avec le cœur en root bridge, VTP transparent et un VLAN natif dédié contre le VLAN hopping.",
+       "proofs": [
+        {
+         "title": "Configurations Cisco du réseau CFAN",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Configurations_Cisco.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC11.04",
@@ -211,7 +237,16 @@ window.PORTFOLIO = {
         "title": "R203 TP2 : Serveurs DHCP et TFTP",
         "pdf": "assets/pdf/but1/R203_TP2_DHCP_TFTP.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Sur le serveur du projet, nous avons déployé les services dans des conteneurs Docker avec un fichier docker-compose : serveur TFTP pour les téléphones, base de données, site web et mon service MQTT pour le capteur LoRa.",
+       "proofs": [
+        {
+         "title": "Chaîne IoT LoRa : code et services Docker",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Chaine_IoT_LoRa.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC11.05",
@@ -266,7 +301,20 @@ window.PORTFOLIO = {
         "title": "R203 TP2 : Serveurs DHCP et TFTP",
         "pdf": "assets/pdf/but1/R203_TP2_DHCP_TFTP.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Pendant le projet, j'ai rencontré un piège sur le switch cœur 3650 : l'EtherChannel ne se montait pas correctement tant que l'interface port-channel n'était pas créée avant les ports membres. Nous avons aussi testé une attaque VLAN hopping pour vérifier la protection du VLAN natif.",
+       "proofs": [
+        {
+         "title": "Configurations Cisco du réseau CFAN",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Configurations_Cisco.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC11.06",
@@ -685,7 +733,20 @@ window.PORTFOLIO = {
         "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
         "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "J'ai mis en place une chaîne de transmission radio LoRa : capteur de température DHT-20 sur un Arduino, module Dragino LA66 qui émet en OTAA toutes les 30 secondes, réception par ChirpStack puis publication en MQTT. Toute la chaîne fonctionne ; il restait le décodage de la charge utile (base64) dans ChirpStack.",
+       "proofs": [
+        {
+         "title": "Chaîne IoT LoRa : code et services Docker",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Chaine_IoT_LoRa.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC12.03",
@@ -763,7 +824,20 @@ window.PORTFOLIO = {
         "title": "CTP Téléphonie : Asterisk et téléphones Fanvil / Cisco",
         "pdf": "assets/pdf/but1/CTP_Telephonie_Asterisk.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Le pôle téléphonie était tenu par un camarade. De mon côté, j'ai préparé le réseau pour la voix (QoS « auto qos voip » sur les ports des téléphones et file prioritaire de 30 % pour le RTP sur le lien WAN) et j'ai réalisé la capture audio d'un appel : tcpdump, extraction RTP avec tshark, conversion avec sox.",
+       "proofs": [
+        {
+         "title": "Configurations Cisco du réseau CFAN",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Configurations_Cisco.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC12.05",
@@ -803,7 +877,20 @@ window.PORTFOLIO = {
         "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
         "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Le projet s'est terminé par un Grand Oral devant le jury, et une partie se faisait en anglais : un appel et une présentation de la chaîne LoRa. Nous avons rédigé un dossier de synthèse commun pour que chacun puisse répondre sur toutes les parties.",
+       "proofs": [
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        },
+        {
+         "title": "Planning du projet (Gantt)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Planning_Gantt.pdf"
+        }
+       ]
+      }
      }
     ]
    },
@@ -1161,7 +1248,16 @@ window.PORTFOLIO = {
         "title": "Projet Traitement de données (Python)",
         "pdf": "assets/pdf/but1/Traitement_Donnees_Python.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "J'ai écrit en Python le service qui s'abonne au broker MQTT de la pépinière, lit chaque message du capteur (format T:23.4,H:45.1) et en extrait la température et l'humidité, avec une gestion d'erreur si le message est mal formé.",
+       "proofs": [
+        {
+         "title": "Chaîne IoT LoRa : code et services Docker",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Chaine_IoT_LoRa.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC13.04",
@@ -1251,7 +1347,20 @@ window.PORTFOLIO = {
         "title": "CTP Bases de données (PostgreSQL)",
         "pdf": "assets/pdf/but1/CTP_BDD_PostgreSQL.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Pour stocker les mesures du capteur, j'ai choisi une table simple (température, humidité, horodatage automatique) dans une base MariaDB/MySQL lancée en conteneur, alimentée par le service MQTT. MQTT sépare la réception radio du traitement des données.",
+       "proofs": [
+        {
+         "title": "Chaîne IoT LoRa : code et services Docker",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Chaine_IoT_LoRa.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      },
      {
       "code": "AC13.06",
@@ -1296,7 +1405,20 @@ window.PORTFOLIO = {
         "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
         "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
        }
-      ]
+      ],
+      "projet": {
+       "text": "Projet à cinq, organisé en pôles (réseau, Windows Server, vidéosurveillance, téléphonie, site web), avec une matrice RACI pour répartir les responsabilités, un planning Gantt sur 8 jours et un dossier de synthèse commun pour l'oral.",
+       "proofs": [
+        {
+         "title": "Planning du projet (Gantt)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Planning_Gantt.pdf"
+        },
+        {
+         "title": "Dossier de synthèse du projet (toute l'équipe)",
+         "pdf": "assets/pdf/pepiniere/Pepiniere_Dossier_Synthese.pdf"
+        }
+       ]
+      }
      }
     ]
    },

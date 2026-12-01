@@ -50,7 +50,7 @@
       <summary>
         <span class="ac-code">${esc(a.code)}</span>
         <span class="ac-title">${esc(a.title)}
-          ${a.sources && a.sources.length ? `<span class="ac-sources">${a.sources.map((s) => `<span>${esc(s)}</span>`).join("")}</span>` : ""}
+          ${(a.sources && a.sources.length) || a.projet ? `<span class="ac-sources">${(a.sources || []).map((s) => `<span>${esc(s)}</span>`).join("")}${a.projet ? '<span class="tag-projet"><i class="bi bi-flower1"></i> La Pépinière</span>' : ""}</span>` : ""}
         </span>
         <span class="status ${status}">${STATUS[status]}</span>
         <i class="bi bi-chevron-down chev"></i>
@@ -58,6 +58,15 @@
       <div class="ac-body">
         <div class="blocks">${blocksHtml(a.blocks)}</div>
         ${proofsHtml(a.proofs || [], id)}
+        ${a.projet ? `
+        <div class="projet">
+          <div class="projet-head"><i class="bi bi-flower1"></i><div><strong>Projet de fin d'année : La Pépinière</strong><span>SAÉ 2.1 + 2.4 · équipe de 5, société CFAN</span></div></div>
+          <p>${a.projet.text}</p>
+          <div class="proof-list">
+            ${a.projet.proofs.map((p, i) => `<button class="proof proof-projet" type="button" data-ac="${id}" data-projet="1" data-proof="${i}">
+              <i class="bi bi-file-earmark-pdf"></i>${esc(p.title)}</button>`).join("")}
+          </div>
+        </div>` : ""}
       </div>
     </details>`;
   };
@@ -199,7 +208,8 @@
     const btn = e.target.closest(".proof");
     if (!btn) return;
     const [, li, ai] = btn.dataset.ac.match(/l(\d+)a(\d+)/);
-    const p = comp.levels[li].acs[ai].proofs[btn.dataset.proof];
+    const acObj = comp.levels[li].acs[ai];
+    const p = (btn.dataset.projet ? acObj.projet.proofs : acObj.proofs)[btn.dataset.proof];
     root.querySelector("#viewer-title").textContent = p.title;
     const id = ++renderId;
     dlg.showModal();
