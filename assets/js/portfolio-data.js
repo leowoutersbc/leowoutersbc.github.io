@@ -282,8 +282,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : OSPF sur CSW1 (R301 TP1)",
-        "code": "interface gig1/0/1\n no switchport\n ip address 10.0.0.2 255.255.255.252\n!  ... 6 liens /30 au total\nrouter ospf 1\n network 10.0.0.0 0.255.255.255 area 0\n!\nCSW1# show ip ospf neighbor\n! -> 6 voisins (Router, CSW2, DSW1..DSW4) en état FULL"
+        "title": "R301 TP1 : Réseau de campus (OSPF, VLAN, HSRP)",
+        "pdf": "assets/pdf/but2/R301_TP1_Reseau_Campus.pdf"
        }
       ]
      },
@@ -323,8 +323,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : marquage et classification (R301 TP2)",
-        "code": "class-map match-all VOIX\n match precedence 5\n!\npolicy-map MARQUAGE\n class VOIX\n  set precedence 5\n!\n! Vérification : DSCP = 0x28 (40 = CS5 = precedence 5)"
+        "title": "R301 TP2 : Introduction à la QoS",
+        "pdf": "assets/pdf/but2/R301_TP2_QoS.pdf"
        }
       ]
      },
@@ -364,8 +364,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : forcer le DNS du client (R303 TP1)",
-        "code": "nmcli con show\nsudo nmcli con mod netplan-enp0s3 ipv4.ignore-auto-dns yes\nsudo nmcli con mod netplan-enp0s3 ipv4.dns \"192.31.25.12\"\nsudo nmcli con up netplan-enp0s3\nresolvectl status   # doit afficher uniquement 192.31.25.12"
+        "title": "R303 TP1 : Service DNS (bind9)",
+        "pdf": "assets/pdf/but2/R303_TP1_DNS.pdf"
        }
       ]
      },
@@ -407,12 +407,20 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : DHCP pour les bornes Cisco (R301 TP4)",
-        "code": "class \"cisco-ap\" {\n  match if substring(option vendor-class-identifier, 0, 8) = \"Cisco AP\";\n}\nsubnet 192.31.25.0 netmask 255.255.255.0 {\n  option routers 192.31.25.1;\n  pool {\n    allow members of \"cisco-ap\";\n    range 192.31.25.220 192.31.25.230;\n    # Option 43 : IP du contrôleur (192.31.25.2) en hexa\n    option vendor-encapsulated-options f1:04:c0:1f:19:02;\n  }\n}"
+        "title": "R303 TP1 : Service DNS (bind9)",
+        "pdf": "assets/pdf/but2/R303_TP1_DNS.pdf"
        },
        {
-        "title": "Extrait : dépannage bind9 (R303 TP1)",
-        "code": "sudo journalctl -u named.service --no-pager | grep -i error\nsudo named -g -u bind          # -> permission denied sur /etc/bind\nsudo chown -R bind:bind /etc/bind\nsudo named-checkconf\nsudo named-checkzone monDomaine.lan /etc/bind/monDomaine.lan\nsudo systemctl restart bind9"
+        "title": "R303 TP2 : Service de messagerie",
+        "pdf": "assets/pdf/but2/R303_TP2_Messagerie.pdf"
+       },
+       {
+        "title": "R301 TP4 : Wi-Fi centralisé",
+        "pdf": "assets/pdf/but2/R301_TP4_WiFi_centralise.pdf"
+       },
+       {
+        "title": "R310 TP2 : Sécurisation et supervision de PostgreSQL",
+        "pdf": "assets/pdf/but2/R310_TP2_Securisation.pdf"
        }
       ]
      },
@@ -450,7 +458,12 @@ window.PORTFOLIO = {
         "Je compléterai cet AC avec la partie réseau mobile et les offres des opérateurs, que je n'ai pas encore abordées."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "R306 : Photométrie sur un réseau PON",
+        "pdf": "assets/pdf/but2/R306_Photometrie_PON.pdf"
+       }
+      ]
      },
      {
       "code": "AC21.06",
@@ -723,8 +736,12 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : résultats R306 (atténuation des fibres)",
-        "code": "Fibre            1310 nm   1550 nm\n4A4B (1 km)      0.84 dB   0.91 dB\n2A2B (5 km)      2.03 dB   1.68 dB\n1A1B (Lx ?)      2.06 dB   1.52 dB\nalpha(1310) = (2.03 - 0.84) / 4 = 0.30 dB/km  -> Lx ~ 5 km\nalpha(1550) = (1.68 - 0.91) / 4 = 0.19 dB/km  -> Lx ~ 4.2 km"
+        "title": "R305 TP1 : Modulations (GNU Radio, PlutoSDR)",
+        "pdf": "assets/pdf/but2/R305_TP1_Modulations.pdf"
+       },
+       {
+        "title": "R306 : Photométrie sur un réseau PON",
+        "pdf": "assets/pdf/but2/R306_Photometrie_PON.pdf"
        }
       ]
      },
@@ -762,7 +779,12 @@ window.PORTFOLIO = {
         "Section à compléter après la démonstration de la SAÉ (test ADMIN accepté / PERSONNEL refusé)."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "R303 TP2 : Service de messagerie",
+        "pdf": "assets/pdf/but2/R303_TP2_Messagerie.pdf"
+       }
+      ]
      },
      {
       "code": "AC22.03",
@@ -834,8 +856,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : liaison PON complète (R306)",
-        "code": "Ligne 1 : 4A4B -> PLC IN -> OUT1\n  somme théorique : 0.84 + 10.76 = 11.60 dB\n  mesuré          : 12.11 dB (13.90 dB avant nettoyage)\nLigne 3 : 1A1B -> 2A2B -> PLC -> OUT8 -> WDM1 (sortie 1550)\n  1550 nm : 14.78 dB\n  1310 nm : 45 dB  -> le WDM bloque le 1310 (normal)"
+        "title": "R306 : Photométrie sur un réseau PON",
+        "pdf": "assets/pdf/but2/R306_Photometrie_PON.pdf"
        }
       ]
      },
@@ -1121,8 +1143,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : crontab de sauvegarde (R310 TP2)",
-        "code": "# ~/.pgpass en chmod 600 (mot de passe non affiché ici)\n0 2 * * *  pg_dump -U postgres -h localhost -d securite -F c -f $HOME/backups/securite_$(date +\\%F).dump\n30 2 * * * find $HOME/backups -type f -mtime +7 -delete"
+        "title": "R310 TP2 : Sécurisation et supervision de PostgreSQL",
+        "pdf": "assets/pdf/but2/R310_TP2_Securisation.pdf"
        }
       ]
      },
@@ -1201,7 +1223,12 @@ window.PORTFOLIO = {
         "Section à compléter quand le serveur de la SAÉ sera fonctionnel."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "R303 TP2 : Service de messagerie",
+        "pdf": "assets/pdf/but2/R303_TP2_Messagerie.pdf"
+       }
+      ]
      },
      {
       "code": "AC23.04",
@@ -1239,8 +1266,12 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : rôles et accès (R310 TP2)",
-        "code": "# pg_hba.conf  (la 1re ligne qui correspond s'applique)\nlocal  all  postgres                    peer\nlocal  all  all                         scram-sha-256\nhost   all  all       192.168.0.0/24    scram-sha-256\n\n-- psql\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO lecteur;\nGRANT INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO redacteur;\nGRANT USAGE ON SEQUENCE journal_id_seq TO redacteur;  -- oublié par le sujet\nGRANT lecteur, redacteur TO adminsecure;"
+        "title": "R310 TP1 : PostgreSQL, installation et administration",
+        "pdf": "assets/pdf/but2/R310_TP1_PostgreSQL.pdf"
+       },
+       {
+        "title": "R310 TP2 : Sécurisation et supervision de PostgreSQL",
+        "pdf": "assets/pdf/but2/R310_TP2_Securisation.pdf"
        }
       ]
      },
@@ -1349,7 +1380,12 @@ window.PORTFOLIO = {
         "Partie mobile à compléter (pas encore abordée en cours)."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "R306 : Photométrie sur un réseau PON",
+        "pdf": "assets/pdf/but2/R306_Photometrie_PON.pdf"
+       }
+      ]
      },
      {
       "code": "AC24.02ROM",
@@ -1420,7 +1456,12 @@ window.PORTFOLIO = {
         "À compléter avec les offres des opérateurs (FTTH, entreprises, mobile)."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "R306 : Photométrie sur un réseau PON",
+        "pdf": "assets/pdf/but2/R306_Photometrie_PON.pdf"
+       }
+      ]
      },
      {
       "code": "AC24.04ROM",
@@ -1458,8 +1499,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : HSRP croisé sur DSW1 (R301 TP1)",
-        "code": "int vlan 10\n ip add 10.10.0.100 255.255.0.0\n standby 10 ip 10.10.0.1\n standby 10 priority 105      ! actif pour le VLAN 10\n standby 10 preempt\nint vlan 20\n ip add 10.20.0.100 255.255.0.0\n standby 20 ip 10.20.0.1\n standby 20 priority 95       ! secours pour le VLAN 20\n standby 20 preempt"
+        "title": "R301 TP1 : Réseau de campus (OSPF, VLAN, HSRP)",
+        "pdf": "assets/pdf/but2/R301_TP1_Reseau_Campus.pdf"
        }
       ]
      },
@@ -1637,7 +1678,12 @@ window.PORTFOLIO = {
         "Section à compléter avec les compteurs de la classe VIDEO et un test de saturation."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "R301 TP2 : Introduction à la QoS",
+        "pdf": "assets/pdf/but2/R301_TP2_QoS.pdf"
+       }
+      ]
      }
     ]
    },

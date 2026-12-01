@@ -150,16 +150,57 @@
   const body = root.querySelector("#viewer-body");
   root.querySelector("#viewer-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { body.innerHTML = ""; });
+  let renderId = 0;
+  dlg.addEventListener("close", () => { renderId++; body.innerHTML = ""; });
+
+  // Lecteur PDF intégré (pdf.js) : le document s'affiche dans la page, sans téléchargement,
+  // y compris sur mobile où les navigateurs n'affichent pas les PDF dans une iframe.
+  const PDFJS = "../assets/vendor/pdfjs/";
+  let pdfjsReady = null;
+  const loadPdfjs = () => pdfjsReady || (pdfjsReady = new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src = PDFJS + "pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; ok(window.pdfjsLib); };
+    s.onerror = ko;
+    document.head.appendChild(s);
+  }));
+
+  async function showPdf(url, id) {
+    body.innerHTML = `<div class="pdf-pages"><p class="pdf-loading">Chargement du document…</p></div>`;
+    const box = body.firstElementChild;
+    try {
+      const lib = await loadPdfjs();
+      const doc = await lib.getDocument(url).promise;
+      if (id !== renderId) return;
+      box.innerHTML = "";
+      const width = Math.min(box.clientWidth - 24, 900);
+      const ratio = window.devicePixelRatio || 1;
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (id !== renderId) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * ratio });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width; canvas.height = vp.height;
+        canvas.style.width = width + "px";
+        box.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      }
+    } catch (err) {
+      if (id !== renderId) return;
+      box.innerHTML = `<iframe src="${esc(url)}" title="Document"></iframe>`;
+    }
+  }
+
   root.addEventListener("click", (e) => {
     const btn = e.target.closest(".proof");
     if (!btn) return;
     const [, li, ai] = btn.dataset.ac.match(/l(\d+)a(\d+)/);
     const p = comp.levels[li].acs[ai].proofs[btn.dataset.proof];
     root.querySelector("#viewer-title").textContent = p.title;
-    body.innerHTML = p.pdf
-      ? `<iframe src="../${esc(p.pdf)}" title="${esc(p.title)}"></iframe>`
-      : `<pre><code>${esc(p.code)}</code></pre>`;
+    const id = ++renderId;
     dlg.showModal();
+    if (p.pdf) showPdf("../" + p.pdf, id);
+    else body.innerHTML = `<pre><code>${esc(p.code)}</code></pre>`;
   });
 })();
