@@ -26,9 +26,6 @@
   // Niveau ouvert par défaut : le niveau de l'année en cours (BUT2)
   const current = comp.levels.findIndex((l) => l.year === "BUT2");
   const keys = Object.keys(DATA);
-  const idx = keys.indexOf(key);
-  const prev = DATA[keys[(idx - 1 + keys.length) % keys.length]];
-  const next = DATA[keys[(idx + 1) % keys.length]];
 
   const blocksHtml = (blocks) => blocks.filter((b) => b[1]).map((b, i) => `
       <div class="block b${(i % 6) + 1}">
@@ -83,7 +80,14 @@
     </div>
   </header>
 
-  <main class="container" style="padding-bottom:70px">
+  <div class="container comp-layout">
+    <nav class="comp-side" aria-label="Compétences">
+      <span class="comp-side-title">Compétences</span>
+      ${keys.map((k) => `<a href="${DATA[k].page}" class="${k === key ? "active" : ""}"${k === key ? ' aria-current="page"' : ""}>
+        <i class="bi ${DATA[k].icon}"></i><span>${esc(DATA[k].name)}</span>${k === "rapprocher" || k === "unifier" ? '<small>ROM</small>' : ""}</a>`).join("")}
+      <a href="../index.html#portfolio" class="comp-side-back"><i class="bi bi-grid"></i><span>Tout le portfolio</span></a>
+    </nav>
+    <div class="comp-main">
     <div class="comp-intro">
       <section class="card">
         <h2><i class="bi bi-check2-square"></i>Composantes essentielles</h2>
@@ -109,23 +113,22 @@
         <span class="t-l">${esc(l.label)}</span>
       </button>`).join("")}
     </div>
-    <div class="legend">
-      <span><span class="status ok">Trace complète</span></span>
-      <span><span class="status wip">En cours</span> SAÉ ou TP pas encore terminé</span>
-      <span><span class="status todo">À venir</span></span>
-    </div>
     ${comp.levels.map((l, li) => `<section class="level" data-level="${li}" ${li === current ? "" : "hidden"}>${levelHtml(l, li)}</section>`).join("")}
 
-    <nav class="pager">
-      <a class="btn btn-outline" href="${prev.page}"><i class="bi bi-arrow-left"></i>${esc(prev.name)}</a>
-      <a class="btn btn-outline" href="${next.page}">${esc(next.name)}<i class="bi bi-arrow-right"></i></a>
-    </nav>
-  </main>
+    </div>
+  </div>
 
   <dialog class="viewer" id="viewer">
     <div class="viewer-head"><span id="viewer-title"></span><button type="button" aria-label="Fermer" id="viewer-close">&times;</button></div>
     <div class="viewer-body" id="viewer-body"></div>
   </dialog>`;
+
+  // Sur mobile, le menu des compétences défile pour montrer la compétence ouverte
+  const side = root.querySelector(".comp-side");
+  const activeLink = side.querySelector("a.active");
+  if (side.scrollWidth > side.clientWidth && activeLink) {
+    side.scrollLeft = activeLink.offsetLeft - (side.clientWidth - activeLink.offsetWidth) / 2;
+  }
 
   // Onglets
   const tabs = root.querySelectorAll(".tab");
