@@ -164,13 +164,14 @@ window.PORTFOLIO = {
       "sources": [
        "R202",
        "R101 / R202",
-       "R203 TP3"
+       "R203 TP3",
+       "R203 TP2"
       ],
       "status": "ok",
       "blocks": [
        [
         "Ce que j'ai fait",
-        "J'ai administré plusieurs systèmes : des machines virtuelles Linux sous VirtualBox et VMware ESXi, des conteneurs Docker (R202), un serveur Windows avec un domaine Active Directory, des utilisateurs et des groupes (TP Windows), et des services de partage sous Linux : impression CUPS, Samba, Webmin et rsync (R203 TP3)."
+        "J'ai administré plusieurs systèmes : des machines virtuelles Linux sous VirtualBox et VMware ESXi, des conteneurs Docker (R202), un serveur Windows avec un domaine Active Directory, des utilisateurs et des groupes (TP Windows), un serveur DHCP et un serveur TFTP (R203 TP2), et des services de partage sous Linux : impression CUPS, Samba, Webmin et rsync (R203 TP3)."
        ],
        [
         "Pourquoi je l'ai fait",
@@ -205,6 +206,10 @@ window.PORTFOLIO = {
        {
         "title": "R203 TP3 : Samba, CUPS et partage de fichiers",
         "pdf": "assets/pdf/but1/R203_TP3_Samba_CUPS.pdf"
+       },
+       {
+        "title": "R203 TP2 : Serveurs DHCP et TFTP",
+        "pdf": "assets/pdf/but1/R203_TP2_DHCP_TFTP.pdf"
        }
       ]
      },
@@ -214,13 +219,14 @@ window.PORTFOLIO = {
       "sources": [
        "R201 TP7",
        "R201 TP9",
-       "SAÉ 1.2"
+       "SAÉ 1.2",
+       "R203 TP2"
       ],
       "status": "ok",
       "blocks": [
        [
         "Ce que j'ai fait",
-        "J'ai analysé pourquoi des communications échouaient : avec des ACL sur des routeurs Cisco (R201 TP7), avec des règles de pare-feu Linux iptables (TP9), et dans ma maquette de SAÉ 1.2 où le site web de l'entreprise n'était plus accessible."
+        "J'ai analysé pourquoi des communications échouaient : avec des ACL sur des routeurs Cisco (R201 TP7), avec des règles de pare-feu Linux iptables (TP9), dans mon serveur TFTP qui ne fonctionnait pas (R203 TP2), et dans ma maquette de SAÉ 1.2 où le site web de l'entreprise n'était plus accessible."
        ],
        [
         "Pourquoi je l'ai fait",
@@ -228,11 +234,11 @@ window.PORTFOLIO = {
        ],
        [
         "Comment je l'ai fait",
-        "TP7 : j'ai bloqué un PC avec une ACL standard et relevé les messages obtenus (« Destination host unreachable » dans un sens, réponse normale dans l'autre). TP9 : comparaison DROP (le client attend sans réponse) et REJECT (refus immédiat), lecture des règles avec <code>iptables -L --line-numbers</code>. SAÉ 1.2 : le serveur web était passé en DHCP ; je l'ai remis en adresse statique."
+        "TP7 : j'ai bloqué un PC avec une ACL standard et relevé les messages obtenus (« Destination host unreachable » dans un sens, réponse normale dans l'autre). TP9 : comparaison DROP (le client attend sans réponse) et REJECT (refus immédiat), lecture des règles avec <code>iptables -L --line-numbers</code>. SAÉ 1.2 : le serveur web était passé en DHCP ; je l'ai remis en adresse statique. R203 TP2 : vérification du service (<code>systemctl status</code>, port 69 avec <code>ss -ulnp</code>), puis tests GET et PUT depuis le client."
        ],
        [
         "Mes difficultés",
-        "Avec une politique par défaut DROP, plus rien ne passait, même les pages web, car le DNS et le HTTP étaient aussi bloqués. Comprendre pourquoi une ACL bloque dans un sens et pas dans l'autre m'a demandé de bien relire où elle était appliquée (entrée ou sortie)."
+        "Avec une politique par défaut DROP, plus rien ne passait, même les pages web, car le DNS et le HTTP étaient aussi bloqués. Comprendre pourquoi une ACL bloque dans un sens et pas dans l'autre m'a demandé de bien relire où elle était appliquée (entrée ou sortie). Pour le TFTP, le problème venait de moi : j'avais créé un fichier au lieu d'un dossier pour <code>/var/lib/tftpboot</code>."
        ],
        [
         "Ce que j'en ai appris",
@@ -255,6 +261,10 @@ window.PORTFOLIO = {
        {
         "title": "SAÉ 1.2 : Maquette réseau d'entreprise (Packet Tracer)",
         "pdf": "assets/pdf/but1/SAE12_Maquette_Reseau.pdf"
+       },
+       {
+        "title": "R203 TP2 : Serveurs DHCP et TFTP",
+        "pdf": "assets/pdf/but1/R203_TP2_DHCP_TFTP.pdf"
        }
       ]
      },
@@ -714,9 +724,10 @@ window.PORTFOLIO = {
       "code": "AC12.04",
       "title": "Connecter les systèmes de ToIP",
       "sources": [
-       "Téléphonie"
+       "TP Téléphonie",
+       "CTP Téléphonie"
       ],
-      "status": "wip",
+      "status": "ok",
       "blocks": [
        [
         "Ce que j'ai fait",
@@ -740,10 +751,19 @@ window.PORTFOLIO = {
        ],
        [
         "Ce que je ferais autrement",
-        "Trace à ajouter : mes comptes rendus de téléphonie contiennent des mots de passe et des notes personnelles, je dois les nettoyer avant de les publier."
+        "Je préparerais à l'avance le tableau des téléphones (nom, adresse MAC, adresse IP, numéro) pour configurer plus vite le jour du contrôle pratique."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "TP Téléphonie : Asterisk, TFTP et téléphones IP",
+        "pdf": "assets/pdf/but1/TP_Telephonie_Asterisk.pdf"
+       },
+       {
+        "title": "CTP Téléphonie : Asterisk et téléphones Fanvil / Cisco",
+        "pdf": "assets/pdf/but1/CTP_Telephonie_Asterisk.pdf"
+       }
+      ]
      },
      {
       "code": "AC12.05",
@@ -1781,8 +1801,8 @@ window.PORTFOLIO = {
       ],
       "proofs": [
        {
-        "title": "Extrait : pjsip.conf et extensions.conf",
-        "code": "[transport-udp]\ntype=transport\nprotocol=udp\nbind=0.0.0.0:5060\n\n[6607]\ntype=endpoint\ncontext=phones\ndisallow=all\nallow=ulaw\nauth=6607\naors=6607\n; + sections type=auth et type=aor (mot de passe non affiché)\n\n; extensions.conf\n[phones]\nexten => 6607,1,Dial(PJSIP/6607,20)\nexten => 6609,1,Dial(PJSIP/6609,20)"
+        "title": "SAÉ ROM TEL : Serveur Asterisk et sécurité de la ToIP",
+        "pdf": "assets/pdf/but2/SAE_ROM_TEL_Asterisk.pdf"
        }
       ]
      },
@@ -1819,7 +1839,12 @@ window.PORTFOLIO = {
         "Section à compléter : protections mises en place (fail2ban, mots de passe forts), puis tests de déni de service et d'usurpation d'identité prévus aux prochaines séances."
        ]
       ],
-      "proofs": []
+      "proofs": [
+       {
+        "title": "SAÉ ROM TEL : Serveur Asterisk et sécurité de la ToIP",
+        "pdf": "assets/pdf/but2/SAE_ROM_TEL_Asterisk.pdf"
+       }
+      ]
      },
      {
       "code": "AC25.03ROM",
