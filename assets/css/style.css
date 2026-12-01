@@ -7,12 +7,12 @@
   --font-head: "Raleway", sans-serif;
   --font-ui: "Poppins", sans-serif;
 
-  --bg: #e8eef5;
-  --surface: #ffffff;
+  --bg: #d3deea;
+  --surface: #f6f9fc;
   --ink: #16222e;
   --head: #1b2a3a;
   --muted: #3b4a59;
-  --line: #c9d6e3;
+  --line: #b8c8d9;
   --accent: #0563bb;
   --accent-dark: #034a86;
   --accent-soft: #e7f1ff;
@@ -295,7 +295,7 @@ code {
   .ac-title { order: 5; flex-basis: 100%; }
   .ac-body { padding: 14px; }
 }
-.block { padding: 14px 16px; border-radius: 10px; background: #f2f6fb; border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+.block { padding: 14px 16px; border-radius: 10px; background: #e6edf5; border: 1px solid var(--line); border-left: 4px solid var(--accent); }
 .block h4 { font-family: var(--font-ui); font-size: 13.5px; font-weight: 600; color: var(--ink); display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
 .block p { font-size: 15px; color: var(--ink); margin: 0; }
 .block.b1 { border-left-color: #0563bb; } .block.b2 { border-left-color: #3a8dde; } .block.b3 { border-left-color: #1d7f55; }
@@ -305,7 +305,7 @@ code {
 .proof-list { display: flex; flex-wrap: wrap; gap: 10px; }
 .proof {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--ice); background: #fff;
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--ice); background: var(--accent-soft);
   font-family: var(--font-ui); font-size: 13.5px; color: var(--accent-dark); transition: .2s;
 }
 .proof:hover { background: var(--accent-soft); }
