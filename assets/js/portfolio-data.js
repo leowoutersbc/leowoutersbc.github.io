@@ -28,217 +28,280 @@ window.PORTFOLIO = {
      {
       "code": "AC11.01",
       "title": "Maîtriser les lois fondamentales de l'électricité afin d'intervenir sur des équipements de réseaux et télécommunications",
+      "sources": [],
+      "status": "todo",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En cours de physique, j'ai appliqué les lois fondamentales de l'électricité (loi d'Ohm, lois de Kirchhoff) pour comprendre le fonctionnement des équipements réseau et télécom. Ces bases permettent d'intervenir en sécurité sur du matériel et d'interpréter les caractéristiques électriques des câbles et interfaces."
+        "Ce que j'ai fait",
+        "Je n'ai pas encore de compte rendu dans mon dossier de première année pour cet apprentissage critique."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        ""
        ],
        [
         "Comment je l'ai fait",
-        "Résolution d'exercices de circuits (calcul de tensions, courants, résistances) en appliquant la loi des mailles et la loi des nœuds sur des circuits représentatifs d'équipements réseau."
+        ""
        ],
        [
-        "Difficultés & Apprentissages",
-        "Appliquer les lois de Kirchhoff sur des circuits à plusieurs mailles simultanément. J'ai retenu l'importance de poser les équations de façon systématique avant de résoudre."
+        "Mes difficultés",
+        ""
        ],
        [
-        "Comment je ferais autrement",
-        "Utiliser un simulateur de circuit (LTspice) dès le début pour visualiser les tensions et valider mes calculs théoriques avant de passer aux exercices complexes."
+        "Ce que j'en ai appris",
+        ""
+       ],
+       [
+        "Ce que je ferais autrement",
+        "À compléter avec une trace des cours d'électronique de première année."
        ]
       ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
+      "proofs": []
      },
      {
       "code": "AC11.02",
       "title": "Comprendre l'architecture et les fondements des systèmes numériques, les principes du codage de l'information, des communications et de l'Internet",
+      "sources": [
+       "R201 TP6",
+       "R201 TP8",
+       "R201 TP10"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En R101 TP7 (Cisco Packet Tracer), j'ai analysé des trames ICMP pour comprendre concrètement le modèle OSI en 7 couches. J'ai observé l'encapsulation lors de pings entre machines simulées et identifié précisément quelles couches sont sollicitées par le protocole ICMP et lesquelles ne le sont pas."
+        "Ce que j'ai fait",
+        "En R201, j'ai étudié les protocoles qui font fonctionner Internet : j'ai capturé et analysé un échange TCP avec Wireshark (TP6), configuré la traduction d'adresses NAT et PAT entre un réseau privé et un réseau « public » (TP8), et mis en place un réseau en IPv6 (TP10)."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Pour comprendre ce qui se passe réellement dans un échange : comment une connexion TCP s'ouvre et se ferme, comment plusieurs machines privées partagent une seule adresse publique, et comment IPv6 remplace IPv4."
        ],
        [
         "Comment je l'ai fait",
-        "En mode Simulation dans Packet Tracer, j'ai capturé des PDU lors d'un ping et analysé les en-têtes couche par couche : couche 2 (Ethernet II : MAC source/destination, type 0x0800), couche 3 (IP : adresses source/destination, TTL=128, protocole 0x01), couche 7 (ICMP : type, code, checksum, seq number). J'ai vérifié que les couches 4 (Transport), 5 et 6 ne sont pas sollicitées par ICMP car il n'y a pas de ports."
+        "TP6 : mini-messagerie TCP entre un client et un serveur, capture Wireshark, « Follow TCP stream » et « Flow graph », vérification de Seq + Len = Ack. TP8 : NAT statique pour publier un serveur web, puis PAT (overload), vérifiés avec <code>show ip nat translations</code>. TP10 : adresses link-local, SLAAC et DHCPv6 pour le DNS."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Distinguer les informations propres à chaque couche dans une trame était difficile au début. J'ai retenu que le TTL appartient à la couche 3 (IP), que les adresses MAC à la couche 2, et qu'ICMP est traité en couche 7 dans l'analyse OSI de Packet Tracer malgré son appartenance au niveau réseau."
+        "Mes difficultés",
+        "En TP6, la taille de fenêtre TCP dépassait 65 535 alors que le champ ne fait que 2 octets : j'ai dû chercher l'option Window Scale, négociée pendant le three-way handshake. En TP8, mon routeur n'avait pas de port s0/0/0 : il a fallu ajouter le module HWIC-2T et utiliser s0/1/0."
        ],
        [
-        "Comment je ferais autrement",
-        "Capturer également des trames TCP (HTTP, SSH) pour observer les couches 4 et supérieures et comparer avec ICMP, afin d'avoir une vision complète du modèle OSI sur des protocoles différents."
+        "Ce que j'en ai appris",
+        "J'ai compris le principe du PAT : plusieurs PC sortent avec la même adresse publique mais des ports différents. En IPv6, j'ai appris à calculer une adresse EUI-64 à partir de l'adresse MAC."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je comparerais une même capture en IPv4 et en IPv6 dans Wireshark pour mieux voir ce qui change dans les en-têtes."
        ]
       ],
       "proofs": [
        {
-        "title": "R101 TP7 : Construction d'un réseau local (Packet Tracer)",
-        "pdf": "assets/pdf/R101_TP7.pdf",
-        "code": null
+        "title": "R201 TP6 : TCP et UDP (Wireshark)",
+        "pdf": "assets/pdf/but1/R201_TP6_TCP_UDP.pdf"
+       },
+       {
+        "title": "R201 TP8 : NAT et PAT",
+        "pdf": "assets/pdf/but1/R201_TP8_NAT.pdf"
+       },
+       {
+        "title": "R201 TP10 : IPv6",
+        "pdf": "assets/pdf/but1/R201_TP10_IPv6.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      },
      {
       "code": "AC11.03",
       "title": "Configurer les fonctions de base du réseau local",
+      "sources": [
+       "R201 TP1-4",
+       "R201 TP11",
+       "SAÉ 1.2"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En R101 CTP, j'ai construit un mini-LAN virtuel : VM Ubuntu (192.168.0.10/24) et VM Windows (192.168.0.20/24) en Internal Network sur VirtualBox, avec configuration IPv4 statique sur chaque OS et tests de connectivité croisés. En R101 TP7, j'ai progressé de la liaison P2P (câble croisé) à un LAN en étoile avec switch 2960, puis à l'interconnexion de deux réseaux via deux routeurs Cisco 2911 avec routes statiques."
+        "Ce que j'ai fait",
+        "J'ai configuré des switchs et des routeurs Cisco sous Packet Tracer : d'abord 1 routeur pour 2 réseaux, puis 2 routeurs pour 3 réseaux (R201 TP1 à 4), puis le routage inter-VLAN avec un routeur et avec un switch de niveau 3 (TP11). En SAÉ 1.2, j'ai monté la maquette d'une petite entreprise avec 4 VLAN (ADMIN, PERSONNEL, PRODUCTION, VIDEO), un DHCP sur le routeur et un serveur web."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Configurer les interfaces, les VLAN et le routage, c'est la base de tout réseau d'entreprise. La SAÉ 1.2 m'a mis dans une vraie situation : installer l'infrastructure d'une entreprise à partir d'une demande."
        ],
        [
         "Comment je l'ai fait",
-        "Sur Ubuntu : configuration IP en ligne de commande avec <code>sudo ip addr add 192.168.0.10/24 dev &lt;interface&gt;</code>. Sur Windows : <code>netsh interface ipv4 set address</code>. Dans Packet Tracer : configuration des interfaces GigabitEthernet des routeurs (ex. 192.168.100.254/24 et 10.0.0.1/8), ajout de routes statiques (172.31.0.0/16 via 10.0.0.2 et 192.168.100.0/24 via 10.0.0.1) pour relier deux sous-réseaux via un lien WAN 10.0.0.x."
+        "Adressage des interfaces (<code>ip address</code>, <code>no shutdown</code>), vérification avec <code>show ip interface brief</code> et <code>show mac address-table</code>. Création des VLAN, ports d'accès et lien trunk vers le routeur, passerelles en 192.168.vlan.254. En TP11, j'ai remplacé le routeur par un switch de niveau 3 avec des interfaces VLAN (SVI)."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Dans le CTP, configurer l'IP sous Windows en ligne de commande avec la syntaxe exacte <code>netsh</code> était difficile. Dans TP7, j'ai compris que deux switchs reliés directement ne permettent pas la communication inter-réseau : il faut obligatoirement un routeur et une route statique ou dynamique."
+        "Mes difficultés",
+        "Bien comprendre le rôle du lien trunk entre le switch et le routeur : sans lui, les VLAN ne peuvent pas communiquer entre eux."
        ],
        [
-        "Comment je ferais autrement",
-        "Dessiner le schéma d'adressage (topologie + plan IP) avant de commencer la configuration, pour éviter les erreurs de sous-réseau. Utiliser Netplan (YAML) pour une config IP persistante sous Ubuntu plutôt que des commandes <code>ip addr</code> temporaires qui disparaissent au redémarrage."
+        "Ce que j'en ai appris",
+        "Un switch de niveau 3 peut faire le même routage inter-VLAN qu'un routeur, sans équipement supplémentaire. Noter le plan d'adressage dès le départ évite beaucoup d'erreurs."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je ferais le schéma avec toutes les adresses avant de configurer, comme le demandait la consigne de la SAÉ, plutôt qu'à la fin."
        ]
       ],
       "proofs": [
        {
-        "title": "R101 CTP : Mini-LAN Ubuntu/Windows",
-        "pdf": "assets/pdf/R101_CTP.pdf",
-        "code": null
+        "title": "R201 TP1 à TP4 : Switchs et routeurs, utilisations de base",
+        "pdf": "assets/pdf/but1/R201_TP1-4_Switchs_Routeurs.pdf"
        },
        {
-        "title": "R101 TP7 : Construction d'un réseau local (Packet Tracer)",
-        "pdf": "assets/pdf/R101_TP7.pdf",
-        "code": null
+        "title": "R201 TP11 : Routage inter-VLAN",
+        "pdf": "assets/pdf/but1/R201_TP11_Routage_InterVLAN.pdf"
+       },
+       {
+        "title": "SAÉ 1.2 : Maquette réseau d'entreprise (Packet Tracer)",
+        "pdf": "assets/pdf/but1/SAE12_Maquette_Reseau.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      },
      {
       "code": "AC11.04",
-      "title": "Maîtriser les rôles et les principes fondamentaux des systèmes d'exploitation afin d'interagir avec ceux-ci",
+      "title": "Maîtriser les rôles et les principes fondamentaux des systèmes d'exploitation afin d'interagir avec ceux-ci pour la configuration et l'administration des réseaux et services fournis",
+      "sources": [
+       "R202",
+       "R101 / R202",
+       "R203 TP3"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En R108, j'ai réalisé une série de TPs sur Linux Debian : manipulation de fichiers (TP1), commande find (TP2), droits chmod (TP3), filtres grep/sort/cut (TP4), puis un CTP sur les scripts Bash. En R101 TP3, j'ai pratiqué Ubuntu 24.04 LTS (GNOME) et découvert Kali Linux : une distribution Debian spécialisée en cybersécurité, avec des centaines d'outils préinstallés (Nmap, Metasploit, Aircrack-ng, Wireshark) pour l'audit et les tests d'intrusion."
+        "Ce que j'ai fait",
+        "J'ai administré plusieurs systèmes : des machines virtuelles Linux sous VirtualBox et VMware ESXi, des conteneurs Docker (R202), un serveur Windows avec un domaine Active Directory, des utilisateurs et des groupes (TP Windows), et des services de partage sous Linux : impression CUPS, Samba, Webmin et rsync (R203 TP3)."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Un administrateur réseau travaille sur Linux comme sur Windows, et doit savoir installer et configurer les services que les utilisateurs utilisent tous les jours (partage de fichiers, impression, comptes)."
        ],
        [
         "Comment je l'ai fait",
-        "Sur Linux Debian (R108) : navigation arborescence, find, chmod/chown, grep/sort/cut, scripts Bash. Sur Ubuntu (R101 TP3) : commandes système (<code>ls -la</code>, <code>pwd</code>, <code>nano</code>, <code>vi</code>, <code>echo</code>, <code>date</code>, <code>history</code>), ressources (<code>free -h</code>, <code>df -h</code>), réseau (<code>ip addr</code>), et infos système (<code>hostname</code>, <code>cat /etc/os-release</code>). Sur Kali : exploration de l'interface et de la suite Aircrack-ng depuis une VM."
+        "R202 : création et redimensionnement de disques virtuels, dossier partagé entre hôte et invité, <code>VBoxManage</code>, proxy de l'IUT pour apt et Docker. TP Windows : rôle AD DS, promotion du domaine, création des comptes prof01 et etu01, rangés dans les groupes Profs et Élèves. R203 : configuration de <code>smb.conf</code>, partages en lecture seule ou lecture/écriture, montage d'un partage depuis Linux."
        ],
        [
-        "Difficultés & Apprentissages",
-        "La logique des droits Unix (notation octale) et la syntaxe des expressions régulières avec grep ont été les points les plus délicats. J'ai aussi retenu que Kali est en modèle \"rolling release\" (mises à jour fréquentes) basé sur Debian, conçu pour les professionnels de la sécurité et non pour un usage quotidien."
+        "Mes difficultés",
+        "Sur le réseau de l'IUT, rien ne s'installait tant que le proxy n'était pas configuré, pour apt comme pour Docker. Sous Windows, un compte ne pouvait pas se connecter tant qu'il n'était pas activé, et la stratégie de sécurité refusait les comptes sans mot de passe."
        ],
        [
-        "Comment je ferais autrement",
-        "Créer un fichier de référence personnel avec les commandes les plus utiles et leurs options. Faire également un tableau comparatif des distributions étudiées (Ubuntu LTS, Kali, Debian) pour mieux retenir leurs cas d'usage respectifs."
+        "Ce que j'en ai appris",
+        "Avec Docker, j'ai compris qu'un conteneur partage le noyau de la machine hôte (<code>uname -a</code> affiche le noyau Ubuntu dans un conteneur Debian), ce qui le rend beaucoup plus léger qu'une machine virtuelle."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je garderais une fiche avec les réglages de proxy de l'IUT et les étapes de création de domaine, pour ne pas les rechercher à chaque TP."
        ]
       ],
       "proofs": [
        {
-        "title": "TP 1 : Introduction Système",
-        "pdf": "assets/pdf/TP1.pdf",
-        "code": null
+        "title": "R202 TP3 à TP5 : VirtualBox, VMware ESXi, Docker",
+        "pdf": "assets/pdf/but1/R202_TP3-5_Virtualisation.pdf"
        },
        {
-        "title": "TP 2 : Commande FIND",
-        "pdf": "assets/pdf/TP2.pdf",
-        "code": null
+        "title": "TP Windows Server : domaine Active Directory (R101 / R202)",
+        "pdf": "assets/pdf/but1/TP_Windows_Server_AD.pdf"
        },
        {
-        "title": "TP 3 : Droits Chmod",
-        "pdf": "assets/pdf/TP3.pdf",
-        "code": null
-       },
-       {
-        "title": "TP 4 : Filtres et tris",
-        "pdf": "assets/pdf/TP4.pdf",
-        "code": null
-       },
-       {
-        "title": "Compte-rendu CTP R108",
-        "pdf": "assets/pdf/CTP.pdf",
-        "code": null
-       },
-       {
-        "title": "R101 TP3 : Linux & Kali Linux",
-        "pdf": "assets/pdf/R101_TP3.pdf",
-        "code": null
+        "title": "R203 TP3 : Samba, CUPS et partage de fichiers",
+        "pdf": "assets/pdf/but1/R203_TP3_Samba_CUPS.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      },
      {
       "code": "AC11.05",
       "title": "Identifier les dysfonctionnements du réseau local et savoir les signaler",
+      "sources": [
+       "R201 TP7",
+       "R201 TP9",
+       "SAÉ 1.2"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En R101 CTP, j'ai diagnostiqué plusieurs dysfonctionnements réels : pings Windows → Ubuntu bloqués par le pare-feu Windows (100% perte) ; Windows refusant de s'assigner l'adresse de broadcast 192.168.0.255. En R101 TP7 (Packet Tracer), j'ai identifié qu'un câble RJ45 droit entre deux PCs sans switch provoquait 100% de perte de paquets, et que deux machines sur des sous-réseaux différents ne communiquaient pas sans passerelle configurée."
+        "Ce que j'ai fait",
+        "J'ai analysé pourquoi des communications échouaient : avec des ACL sur des routeurs Cisco (R201 TP7), avec des règles de pare-feu Linux iptables (TP9), et dans ma maquette de SAÉ 1.2 où le site web de l'entreprise n'était plus accessible."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Quand un ping ne passe pas, il faut savoir dire si c'est le routage, une règle de filtrage ou une mauvaise configuration, et expliquer la cause."
        ],
        [
         "Comment je l'ai fait",
-        "Utilisation de <code>ping</code> sur Linux et Windows pour analyser les statistiques (paquets envoyés/reçus/perdus). Dans Packet Tracer : outil \"Add Simple PDU\" et mode Simulation pour visualiser le trajet des paquets couche par couche. Identification de la règle pare-feu bloquant ICMP et activation des pings depuis le réseau interne. Correction du câble droit → câble croisé pour les liaisons P2P, puis configuration de la passerelle pour le routage inter-réseau."
+        "TP7 : j'ai bloqué un PC avec une ACL standard et relevé les messages obtenus (« Destination host unreachable » dans un sens, réponse normale dans l'autre). TP9 : comparaison DROP (le client attend sans réponse) et REJECT (refus immédiat), lecture des règles avec <code>iptables -L --line-numbers</code>. SAÉ 1.2 : le serveur web était passé en DHCP ; je l'ai remis en adresse statique."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Distinguer un problème de câblage (couche 1), d'adressage IP (couche 3) et de pare-feu (politique de sécurité) nécessite une approche méthodique. J'ai retenu de tester dans l'ordre : loopback (127.0.0.1) → IP locale → IP distante → pare-feu désactivé. La passerelle est indispensable pour envoyer des paquets vers un réseau différent du sien."
+        "Mes difficultés",
+        "Avec une politique par défaut DROP, plus rien ne passait, même les pages web, car le DNS et le HTTP étaient aussi bloqués. Comprendre pourquoi une ACL bloque dans un sens et pas dans l'autre m'a demandé de bien relire où elle était appliquée (entrée ou sortie)."
        ],
        [
-        "Comment je ferais autrement",
-        "Établir une checklist de diagnostic systématique : type de câble → adresse IP dans le bon sous-réseau → passerelle configurée → pare-feu → service applicatif. Cela éviterait de perdre du temps à chercher au mauvais niveau OSI."
+        "Ce que j'en ai appris",
+        "L'ordre des règles compte : elles sont lues une par une et la première qui correspond s'applique. Une ACL se termine toujours par un « deny any » implicite. Un serveur doit garder une adresse fixe."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je testerais chaque règle juste après l'avoir ajoutée, au lieu de tout configurer puis de chercher ce qui bloque."
        ]
       ],
       "proofs": [
        {
-        "title": "R101 CTP : Mini-LAN Ubuntu/Windows",
-        "pdf": "assets/pdf/R101_CTP.pdf",
-        "code": null
+        "title": "R201 TP7 : ACL",
+        "pdf": "assets/pdf/but1/R201_TP7_ACL.pdf"
        },
        {
-        "title": "R101 TP7 : Construction d'un réseau local (Packet Tracer)",
-        "pdf": "assets/pdf/R101_TP7.pdf",
-        "code": null
+        "title": "R201 TP9 : Filtrage Linux (iptables, nftables)",
+        "pdf": "assets/pdf/but1/R201_TP9_Filtrage_Linux.pdf"
+       },
+       {
+        "title": "SAÉ 1.2 : Maquette réseau d'entreprise (Packet Tracer)",
+        "pdf": "assets/pdf/but1/SAE12_Maquette_Reseau.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      },
      {
       "code": "AC11.06",
       "title": "Installer un poste client, expliquer la procédure mise en place",
+      "sources": [
+       "R202",
+       "R101 / R202"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En R101 CTP, j'ai créé et configuré deux postes clients virtuels depuis zéro : une VM Ubuntu 22.04 Desktop et une VM Windows, chacune avec une carte réseau en Internal Network sur VirtualBox. J'ai configuré les adresses IP statiques sur les deux OS et validé leur intégration dans le mini-LAN par des tests de connectivité (ping croisé), documentant chaque étape pour rendre la procédure reproductible."
+        "Ce que j'ai fait",
+        "J'ai installé des postes clients virtuels Linux sous VirtualBox et VMware ESXi (R202), et j'ai intégré un poste client Windows au domaine Active Directory que j'avais créé (TP Windows)."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Préparer un poste prêt à l'emploi pour un utilisateur est une tâche de base en entreprise : système installé, réseau configuré et accès au domaine."
        ],
        [
         "Comment je l'ai fait",
-        "Création des VMs via le script MachinesVirtuelles (1 carte réseau Internal Network, MAC auto-générée). Ubuntu : vérification des interfaces avec <code>ip -4 addr</code>, configuration IP statique en ligne de commande. Windows : vérification avec <code>ipconfig</code>, configuration avec <code>netsh interface ipv4 set address</code>. Modification du pare-feu Windows pour autoriser les pings ICMP depuis le réseau interne."
+        "Création de la VM (mémoire, disque, image ISO), installation, ajout des additions invité et du dossier partagé, configuration du proxy. Sous Windows : réglage de l'adresse IP et du DNS, puis jonction du poste au domaine, et test de connexion avec un compte du domaine."
        ],
        [
-        "Difficultés & Apprentissages",
-        "La VM Windows affichait une adresse APIPA (169.254.x.x) au démarrage car aucun serveur DHCP n'était présent sur l'Internal Network. J'ai appris que ce type d'adresse (APIPA = Automatic Private IP Addressing) indique que la machine s'est auto-configurée faute de réponse DHCP."
+        "Mes difficultés",
+        "Pour rejoindre le domaine, il fallait indiquer exactement le nom de domaine complet. Je devais aussi passer le poste client dans le domaine avant de pouvoir me connecter avec un compte étudiant."
        ],
        [
-        "Comment je ferais autrement",
-        "Utiliser Netplan (fichier YAML) pour une configuration IP persistante sous Ubuntu, plutôt que des commandes <code>ip addr add</code> temporaires qui disparaissent au redémarrage. Automatiser l'ensemble avec un script Bash pour déployer plusieurs postes rapidement."
+        "Ce que j'en ai appris",
+        "J'ai documenté chaque étape avec des captures, ce qui me permet de refaire l'installation et de l'expliquer."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je préparerais une VM modèle déjà configurée pour gagner du temps à chaque nouveau TP."
        ]
       ],
       "proofs": [
        {
-        "title": "R101 CTP : Mini-LAN Ubuntu/Windows",
-        "pdf": "assets/pdf/R101_CTP.pdf",
-        "code": null
+        "title": "R202 TP3 à TP5 : VirtualBox, VMware ESXi, Docker",
+        "pdf": "assets/pdf/but1/R202_TP3-5_Virtualisation.pdf"
+       },
+       {
+        "title": "TP Windows Server : domaine Active Directory (R101 / R202)",
+        "pdf": "assets/pdf/but1/TP_Windows_Server_AD.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      }
     ]
    },
@@ -537,160 +600,190 @@ window.PORTFOLIO = {
      {
       "code": "AC12.01",
       "title": "Mesurer, analyser et commenter les signaux",
+      "sources": [
+       "SAÉ 2.02"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "Dans le cadre de la SAE de physique des transmissions, j'ai simulé et analysé des signaux électriques avec LTspice. En séance 1, j'ai simulé un pont diviseur de tension et relevé les tensions aux bornes des composants. En séance 3, j'ai analysé le comportement fréquentiel du signal (atténuation et bande passante) en régime sinusoïdal."
+        "Ce que j'ai fait",
+        "En SAÉ 2.02, en binôme avec Augustin Denneulin, j'ai mesuré des signaux à l'analyseur de spectre GSP-730 : un signal de référence généré par un GBF, puis les stations de la bande FM à Béthune avec une antenne."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "L'analyse spectrale permet de vérifier qu'un signal est conforme (bonne fréquence, bon niveau) et d'identifier les signaux présents dans une bande."
        ],
        [
         "Comment je l'ai fait",
-        "Utilisation de LTspice pour dessiner les schémas électriques, paramétrer les sources de signal et lancer les simulations. Lecture et interprétation des courbes temporelles et fréquentielles (courbes de Bode : gain et phase en fonction de la fréquence). Rédaction d'un compte-rendu commentant les résultats."
+        "Calcul théorique avant la mesure (0 dBm attendu), réglage du GBF (sinus 10 MHz, 632 mVpp), réglage de l'analyseur (fréquence centrale, span, niveau de référence, RBW), puis mesure avec les marqueurs : par exemple 88,008 MHz à −52 dBm."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Interpréter les courbes de Bode et identifier la fréquence de coupure à partir du graphe. J'ai retenu que la fréquence de coupure est là où le gain chute de 3 dB par rapport à la valeur maximale."
+        "Mes difficultés",
+        "J'ai mesuré −6,1 dBm au lieu de 0 dBm : le GBF était réglé en haute impédance alors que l'analyseur a une entrée 50 Ω. Le GSP-730 ne descend pas sous 150 kHz, donc impossible de mesurer directement un sinus à 1 kHz."
        ],
        [
-        "Comment je ferais autrement",
-        "Réaliser en parallèle des mesures sur maquette réelle avec un oscilloscope pour comparer les résultats de simulation à la réalité et mieux comprendre les écarts."
+        "Ce que j'en ai appris",
+        "Toujours prévoir par le calcul ce que l'on doit voir avant de mesurer : c'est ce qui m'a permis d'expliquer l'écart de −6 dB."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je vérifierais l'impédance de sortie du GBF dès le début de chaque mesure."
        ]
       ],
       "proofs": [
        {
-        "title": "Dossier : Séance n°1",
-        "pdf": "assets/pdf/seance_1.pdf",
-        "code": null
-       },
-       {
-        "title": "Dossier : Séance n°3",
-        "pdf": "assets/pdf/seance_3.pdf",
-        "code": null
+        "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
+        "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      },
      {
       "code": "AC12.02",
       "title": "Caractériser des systèmes de transmissions élémentaires et découvrir la modélisation mathématique de leur fonctionnement",
+      "sources": [
+       "SAÉ 2.02"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai caractérisé le comportement d'un câble Ethernet modélisé comme une ligne de transmission avec ses paramètres RLCG. En séance 2 (LTspice), j'ai observé les déformations du signal en régime impulsionnel. En séances 4 et 5 (Simulink/Matlab), j'ai modélisé la vitesse de propagation et les retards selon les paramètres linéiques du câble."
+        "Ce que j'ai fait",
+        "Toujours en SAÉ 2.02, j'ai comparé l'analyseur à balayage et l'analyseur FFT (sous Simulink), puis étudié le filtrage numérique (passe-bas, passe-haut, passe-bande, coupe-bande)."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Pour comprendre comment on modélise un signal et un filtre, et choisir le bon outil de mesure selon la fréquence du signal."
        ],
        [
         "Comment je l'ai fait",
-        "Modélisation du câble Ethernet par une ligne RLCG dans LTspice, simulation d'un signal impulsionnel pour observer les effets de réflexion et d'atténuation. Passage sur Simulink (Matlab) pour construire un schéma-bloc représentant la ligne de transmission et analyser les retards de propagation."
+        "Simulation sous Simulink d'un sinus à 10 Hz (62,83 rad/s) échantillonné à 1 kHz et analysé par FFT (méthode de Welch). Comparaison filtres analogiques (R, L, C) et numériques (équation aux différences)."
        ],
        [
-        "Difficultés & Apprentissages",
-        "La prise en main de Simulink a été difficile (interface par blocs très différente de LTspice). J'ai compris la relation entre les paramètres linéiques (R, L, C, G par mètre) et le comportement macroscopique du câble."
+        "Mes difficultés",
+        "Convertir la fréquence en rad/s et choisir la bonne période d'échantillonnage pour que la FFT fonctionne."
        ],
        [
-        "Comment je ferais autrement",
-        "Commencer par des modèles Simulink simples (source → gain → scope) avant d'aborder le modèle RLCG complet, et organiser le schéma en sous-systèmes pour plus de lisibilité."
+        "Ce que j'en ai appris",
+        "Le théorème de Shannon limite la FFT : avec fe = 1 kHz, impossible d'observer France Inter, il faudrait fe > 175,6 MHz. C'est pourquoi l'analyseur à balayage reste indispensable en haute fréquence."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je ferais une mesure réelle d'un filtre (bruit blanc en entrée) pour comparer avec la simulation."
        ]
       ],
       "proofs": [
        {
-        "title": "Dossier : Séance n°2",
-        "pdf": "assets/pdf/seance_2.pdf",
-        "code": null
-       },
-       {
-        "title": "Dossier : Séance n°4",
-        "pdf": "assets/pdf/seance_4.pdf",
-        "code": null
-       },
-       {
-        "title": "Dossier : Séance n°5",
-        "pdf": "assets/pdf/seance_5.pdf",
-        "code": null
+        "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
+        "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      },
      {
       "code": "AC12.03",
       "title": "Déployer des supports de transmission",
+      "sources": [],
+      "status": "todo",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai étudié les différents supports de transmission utilisés en télécommunications (paires torsadées, câbles coaxiaux, fibre optique) et leurs caractéristiques techniques en vue d'un déploiement dans une infrastructure réseau."
+        "Ce que j'ai fait",
+        "Je n'ai pas encore de compte rendu dans mon dossier de première année pour cet apprentissage critique."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        ""
        ],
        [
         "Comment je l'ai fait",
-        "Étude comparative des supports (atténuation, bande passante, immunité aux interférences, distance maximale), connaissance des normes de câblage (catégories RJ45, types de fibre), et notions de déploiement d'un câblage structuré en entreprise."
+        ""
        ],
        [
-        "Difficultés & Apprentissages",
-        "Comprendre les critères de choix entre les différents supports selon le contexte (distance, débit, environnement). J'ai retenu que la fibre optique est privilégiée pour les longues distances et forts débits, la paire torsadée pour les réseaux locaux."
+        "Mes difficultés",
+        ""
        ],
        [
-        "Comment je ferais autrement",
-        "Réaliser un TP de câblage physique (sertissage RJ45, mesure avec testeur de câble) pour ancrer la théorie dans la pratique et mieux appréhender les contraintes terrain."
+        "Ce que j'en ai appris",
+        ""
+       ],
+       [
+        "Ce que je ferais autrement",
+        "À compléter avec une trace sur le câblage ou la fibre."
        ]
       ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
+      "proofs": []
      },
      {
       "code": "AC12.04",
       "title": "Connecter les systèmes de ToIP",
+      "sources": [
+       "Téléphonie"
+      ],
+      "status": "wip",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai découvert les systèmes de téléphonie sur IP (ToIP) en étudiant l'architecture et les protocoles utilisés (SIP, RTP) pour connecter des équipements de communication via un réseau IP."
+        "Ce que j'ai fait",
+        "En téléphonie, j'ai mis en place un serveur Asterisk et un serveur TFTP sur des machines virtuelles, puis connecté des téléphones IP Fanvil et Cisco pour passer des appels et laisser des messages vocaux."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "La téléphonie sur IP remplace le réseau téléphonique classique en entreprise : il faut savoir enregistrer les postes et les faire communiquer."
        ],
        [
         "Comment je l'ai fait",
-        "Étude du protocole SIP (Session Initiation Protocol) pour l'établissement des appels et du protocole RTP (Real-time Transport Protocol) pour le transport de la voix. Notions d'installation d'un serveur Asterisk/PJSIP avec création de comptes SIP et plan de numérotation basique."
+        "Réinitialisation des téléphones, déclaration de chaque poste dans Asterisk (adresse MAC, adresse IP, numéro), fichiers de configuration servis en TFTP, tests d'appel et de messagerie vocale."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Comprendre le flux d'établissement d'un appel SIP (INVITE, 180 Ringing, 200 OK, ACK) et la distinction entre signalisation (SIP) et media (RTP). J'ai retenu que la qualité d'un appel ToIP dépend fortement de la qualité du réseau (latence, gigue, perte de paquets)."
+        "Mes difficultés",
+        "Les erreurs « File not found » du serveur TFTP m'ont d'abord inquiété : c'étaient des fichiers de sécurité que les téléphones cherchent mais qui n'étaient pas nécessaires."
        ],
        [
-        "Comment je ferais autrement",
-        "Réaliser un TP de configuration complète avec deux softphones (Linphone, Zoiper) et un serveur Asterisk pour tester un appel de bout en bout et capturer les échanges SIP/RTP avec Wireshark."
+        "Ce que j'en ai appris",
+        "Chaque téléphone récupère sa configuration par TFTP grâce à son adresse MAC : il faut que le nom du fichier corresponde exactement."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Trace à ajouter : mes comptes rendus de téléphonie contiennent des mots de passe et des notes personnelles, je dois les nettoyer avant de les publier."
        ]
       ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
+      "proofs": []
      },
      {
       "code": "AC12.05",
       "title": "Communiquer avec un tiers (client, collaborateur...) et adapter son discours et sa langue à son interlocuteur",
+      "sources": [
+       "SAÉ 2.02"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "En séance 6 (bilan de la SAE), j'ai rédigé une synthèse technique destinée au client, intégrant les résultats des simulations, les calculs de paramètres linéiques du câble et des recommandations concrètes pour le déploiement de son infrastructure."
+        "Ce que j'ai fait",
+        "En SAÉ 2.02, j'ai préparé avec mon binôme un diaporama séance par séance, puis nous l'avons présenté à l'oral."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Savoir expliquer clairement des mesures techniques et justifier ses réglages fait partie du métier, devant un client comme devant un jury."
        ],
        [
         "Comment je l'ai fait",
-        "Rédaction d'un compte-rendu structuré (contexte, mesures réalisées, résultats, recommandations) en adaptant le vocabulaire et le niveau technique au profil du client. Présentation des conclusions avec des arguments clairs et des préconisations pratiques."
+        "Quatre diapositives à la fin de chaque séance (consigne de l'enseignant), avec pour chaque partie : à quoi ça sert pour un R&T, ce que j'ai appris et les limites rencontrées."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Trouver le juste équilibre entre précision technique et accessibilité pour un interlocuteur non-spécialiste. J'ai appris à hiérarchiser les informations : conclusions importantes d'abord, détails techniques en annexe."
+        "Mes difficultés",
+        "Résumer une séance entière en quelques diapositives sans perdre les justifications des réglages."
        ],
        [
-        "Comment je ferais autrement",
-        "Ajouter des schémas et visuels explicatifs pour illustrer les recommandations, préparer une courte présentation orale en complément du document écrit, et anticiper les questions en intégrant une section FAQ."
+        "Ce que j'en ai appris",
+        "Faire le bilan à chaque séance, et pas seulement à la fin, rend la présentation finale beaucoup plus simple à construire."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je m'entraînerais davantage à l'oral avec mon binôme avant l'évaluation."
        ]
       ],
       "proofs": [
        {
-        "title": "Dossier : Séance n°6",
-        "pdf": "assets/pdf/seance_6.pdf",
-        "code": null
+        "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
+        "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
        }
-      ],
-      "status": "ok",
-      "sources": []
+      ]
      }
     ]
    },
@@ -933,173 +1026,257 @@ window.PORTFOLIO = {
      {
       "code": "AC13.01",
       "title": "Utiliser un système informatique et ses outils",
-      "blocks": [
-       [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai pris en main les outils informatiques nécessaires au développement : interpréteur Python 3, terminal de commandes, éditeur de code VS Code et navigateur web avec ses outils développeurs, mobilisés pour concevoir et tester les programmes du contrôle TP et ce portfolio."
-       ],
-       [
-        "Comment je l'ai fait",
-        "Configuration de l'environnement Python (installation, vérification de version), utilisation du terminal pour exécuter les scripts, exploitation des fonctionnalités de VS Code (coloration syntaxique, terminal intégré). Utilisation de l'inspecteur du navigateur (F12) pour déboguer le portfolio."
-       ],
-       [
-        "Difficultés & Apprentissages",
-        "Gérer les versions de Python et comprendre la distinction entre exécution dans le terminal et dans un IDE. J'ai appris à diagnostiquer les erreurs grâce aux messages de la console."
-       ],
-       [
-        "Comment je ferais autrement",
-        "Utiliser des environnements virtuels Python (venv) dès le début pour isoler les dépendances de chaque projet et éviter les conflits de versions."
-       ]
+      "sources": [
+       "R202"
       ],
-      "proofs": [],
       "status": "ok",
-      "sources": []
-     },
-     {
-      "code": "AC13.02",
-      "title": "Lire, exécuter, corriger et modifier un programme",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "Dans le cadre du contrôle TP de fondamentaux de la programmation Python, j'ai lu, exécuté et analysé plusieurs scripts (ip.py, liste.py, carre.py, minimum.py) afin de comprendre leur fonctionnement et de vérifier leur correction."
+        "Ce que j'ai fait",
+        "J'ai utilisé les outils de virtualisation et de conteneurs : VirtualBox en interface graphique et en ligne de commande (<code>VBoxManage</code>), VMware ESXi et Docker (R202)."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Ces outils permettent de créer rapidement des environnements de travail et de test sans abîmer sa propre machine."
        ],
        [
         "Comment je l'ai fait",
-        "Lecture du code source, exécution en terminal Python, analyse des résultats pour vérifier la conformité aux spécifications. Correction des erreurs de logique ou de syntaxe détectées lors des tests avec différentes valeurs d'entrée."
+        "Gestion des disques virtuels, dossiers partagés, commandes Docker : <code>docker run</code>, <code>docker ps</code> et <code>docker ps -a</code>, ouverture d'un terminal dans un conteneur avec <code>-it</code>."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Comprendre rapidement le comportement attendu d'un programme sans documentation. J'ai appris l'importance de tester chaque cas limite (valeurs nulles, valeurs max, cas négatifs)."
+        "Mes difficultés",
+        "Comprendre pourquoi <code>docker ps</code> ne montrait rien : un conteneur s'arrête dès que son processus principal se termine."
        ],
        [
-        "Comment je ferais autrement",
-        "Mettre en place des tests unitaires automatisés (avec pytest) plutôt que des tests manuels, pour garantir la non-régression lors des modifications du code."
-       ]
-      ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
-     },
-     {
-      "code": "AC13.03",
-      "title": "Traduire un algorithme, dans un langage et pour un environnement donné",
-      "blocks": [
-       [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai traduit 4 algorithmes en Python dans le cadre du contrôle TP : analyse du type d'une adresse IP (ip.py), calcul de la moyenne d'une liste d'entiers (liste.py), génération d'un carré évidé en ASCII (carre.py), et recherche du minimum entre deux réels (minimum.py)."
+        "Ce que j'en ai appris",
+        "<code>docker ps -a</code> liste aussi les conteneurs arrêtés. La ligne de commande permet d'automatiser ce que l'on fait à la souris."
        ],
        [
-        "Comment je l'ai fait",
-        "Décomposition de chaque problème en étapes logiques, puis traduction en Python 3. Pour ip.py : split() sur la saisie et test du dernier octet. Pour liste.py : boucle for avec append() et round(). Pour carre.py : imbrication de boucles avec gestion des bordures. Pour minimum.py : fonction built-in min()."
-       ],
-       [
-        "Difficultés & Apprentissages",
-        "La génération du carré évidé (carre.py) a nécessité une bonne gestion des indices et des séparateurs. J'ai compris l'importance de décomposer le problème en sous-cas (première ligne, lignes intermédiaires, dernière ligne)."
-       ],
-       [
-        "Comment je ferais autrement",
-        "Structurer le code avec des fonctions dédiées pour rendre chaque programme plus lisible, testable et réutilisable plutôt que d'écrire tout le code dans le corps principal."
+        "Ce que je ferais autrement",
+        "J'écrirais un petit script pour créer mes VM de TP en ligne de commande."
        ]
       ],
       "proofs": [
        {
-        "title": "Code : ip.py",
-        "pdf": null,
-        "code": "ip = input(\"Adresse ip ? \").split(\".\")\nif int(ip[3]) == 0:\n    print(\"Adresse réseau\")\nelif int(ip[3]) == 255:\n    print(\"Adresse broadcast\")\nelse:\n    print(\"Adresse machine\")"
-       },
-       {
-        "title": "Code : liste.py",
-        "pdf": null,
-        "code": "n = int(input(\"n ?\"))\nl = []\nfor i in range (n):\n    l.append(int(input(f\"l[{i}]= \")))\nprint(f\"Liste créer : {l}\")\nlm = sum(l)\nlm2 = lm / n\nprint(f\"La moyenne est de {round (lm2, 2)}\")"
-       },
-       {
-        "title": "Code : carre.py",
-        "pdf": null,
-        "code": "n = int(input(\"n ? \"))\nfor i in range (1):\n    print(\"*\"*n)\n    for i in range(n-2):\n        print(\"*\",\"*\", sep=\" \"*int(n-2))\n    print(\"*\"*n)"
-       },
-       {
-        "title": "Code : minimum.py",
-        "pdf": null,
-        "code": "r1 = float(input(\"Nombre 1 : \"))\nr2 = float(input(\"Nombre 2 : \"))\nmin_val = min(r1, r2)\nprint(f\"Le minimum est {min_val}\")"
+        "title": "R202 TP3 à TP5 : VirtualBox, VMware ESXi, Docker",
+        "pdf": "assets/pdf/but1/R202_TP3-5_Virtualisation.pdf"
        }
+      ]
+     },
+     {
+      "code": "AC13.02",
+      "title": "Lire, exécuter, corriger et modifier un programme",
+      "sources": [
+       "R209 TP4"
       ],
       "status": "ok",
-      "sources": []
+      "blocks": [
+       [
+        "Ce que j'ai fait",
+        "En R209 TP4, j'ai lu le code PHP d'un petit site (tchat et connexion), exploité ses failles (XSS, vol de jeton JWT, injection SQL), puis corrigé le code pour les supprimer."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Lire du code pour y trouver une faille, puis le corriger, est la meilleure façon de comprendre pourquoi un programme doit être sécurisé."
+       ],
+       [
+        "Comment je l'ai fait",
+        "Injection d'un script dans le tchat, connexion sans mot de passe avec <code>' OR '1'='1</code>, puis correction avec des requêtes préparées (<code>prepare</code>) et <code>htmlspecialchars()</code>. J'ai aussi analysé un jeton JWT sur jwt.io."
+       ],
+       [
+        "Mes difficultés",
+        "Mettre en place l'environnement : Apache ne pouvait pas se connecter à MySQL avec le compte root, j'ai dû créer un utilisateur dédié à la base."
+       ],
+       [
+        "Ce que j'en ai appris",
+        "Après correction, les injections ne fonctionnent plus : on ne doit jamais insérer directement une saisie utilisateur dans une requête SQL ou dans une page."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je testerais aussi d'autres formes d'attaque après la correction pour vérifier qu'elle est complète."
+       ]
+      ],
+      "proofs": [
+       {
+        "title": "R209 TP4 : Introduction à la cybersécurité web",
+        "pdf": "assets/pdf/but1/R209_TP4_Cybersecurite.pdf"
+       }
+      ]
+     },
+     {
+      "code": "AC13.03",
+      "title": "Traduire un algorithme, dans un langage et pour un environnement donné",
+      "sources": [
+       "Traitement de données"
+      ],
+      "status": "ok",
+      "blocks": [
+       [
+        "Ce que j'ai fait",
+        "En binôme avec Augustin Denneulin, j'ai écrit un programme Python qui récupère les données de réussite au bac sur data.gouv.fr et les affiche sous forme de classements et de graphiques."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Transformer une idée (« afficher les meilleurs et les pires départements ») en un programme qui fonctionne vraiment."
+       ],
+       [
+        "Comment je l'ai fait",
+        "Bibliothèques <code>pandas</code>, <code>requests</code> et <code>json</code>, téléchargement du fichier CSV, puis un menu : meilleurs départements (Top), pires (Flop), ou choix de ses départements, avec le type de graphique au choix."
+       ],
+       [
+        "Mes difficultés",
+        "Structurer le programme en menu pour que l'utilisateur puisse choisir sans modifier le code."
+       ],
+       [
+        "Ce que j'en ai appris",
+        "Découper le problème en étapes (récupérer, trier, afficher) avant d'écrire le code."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je gérerais mieux les erreurs de saisie dans le menu."
+       ]
+      ],
+      "proofs": [
+       {
+        "title": "Projet Traitement de données (Python)",
+        "pdf": "assets/pdf/but1/Traitement_Donnees_Python.pdf"
+       }
+      ]
      },
      {
       "code": "AC13.04",
       "title": "Connaître l'architecture et les technologies d'un site Web",
+      "sources": [
+       "R203 TP1",
+       "R209",
+       "R209 TP4"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai conçu et déployé ce portfolio personnel en HTML/CSS/JS afin de présenter mes compétences R&amp;T BUT. Ce projet m'a permis d'acquérir une connaissance concrète de l'architecture d'un site web multi-pages avec ressources partagées."
+        "Ce que j'ai fait",
+        "J'ai installé et configuré un serveur web Apache (R203 TP1), puis développé avec Flask, HTML, CSS et MySQL (R209), et étudié la sécurité d'un site web : failles XSS et injections SQL (R209 TP4)."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Un site web repose sur un serveur, des pages, une application et une base de données : il faut connaître chaque brique pour le déployer et le sécuriser."
        ],
        [
         "Comment je l'ai fait",
-        "Développement en HTML5 sémantique, CSS personnalisé et Bootstrap 5 pour le responsive design. Utilisation de JavaScript pour les animations (AOS) et les composants interactifs Bootstrap (accordion, modals, collapse). Hébergement et déploiement continu via GitHub Pages."
+        "Apache : dossier protégé par mot de passe et par groupe, limitation de bande passante vérifiée avec <code>wget</code> (environ 40 Ko/s). Flask : routes, templates Jinja2, connexion MySQL, jetons JWT."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Gérer la compatibilité mobile/desktop avec Bootstrap, organiser les chemins relatifs entre les pages et les assets. J'ai retenu la logique du système de grille Bootstrap (12 colonnes) et des breakpoints responsive."
+        "Mes difficultés",
+        "J'ai dû ajouter <code>ServerName localhost</code> dans la configuration d'Apache. Sur le réseau de l'IUT, il fallait passer par le proxy pour installer Flask avec pip."
        ],
        [
-        "Comment je ferais autrement",
-        "Utiliser un système de templates (Nunjucks ou Jinja2) pour éviter la duplication de code HTML entre les pages, et adopter un préprocesseur CSS (SCSS) pour mieux structurer les styles."
+        "Ce que j'en ai appris",
+        "J'ai compris la séparation entre le serveur (Apache), l'application (Flask) et les données (MySQL)."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je rassemblerais mes TP web dans un seul petit projet complet."
        ]
       ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
+      "proofs": [
+       {
+        "title": "R203 TP1 : Serveur web Apache",
+        "pdf": "assets/pdf/but1/R203_TP1_Apache.pdf"
+       },
+       {
+        "title": "R209 : Notes de cours Flask, HTML, CSS, MySQL",
+        "pdf": "assets/pdf/but1/R209_Notes_Flask.pdf"
+       },
+       {
+        "title": "R209 TP4 : Introduction à la cybersécurité web",
+        "pdf": "assets/pdf/but1/R209_TP4_Cybersecurite.pdf"
+       }
+      ]
      },
      {
       "code": "AC13.05",
       "title": "Choisir les mécanismes de gestion de données adaptés au développement de l'outil et argumenter ses choix",
+      "sources": [
+       "CTP BDD"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai analysé les besoins en gestion de données pour choisir le mécanisme de stockage adapté (fichier texte/CSV, JSON ou base de données relationnelle SQL) en fonction du volume, de la structure et des usages prévus dans un projet de développement applicatif."
+        "Ce que j'ai fait",
+        "En contrôle pratique, j'ai créé sous PostgreSQL une base de gestion d'une bibliothèque : tables auteur, écrit, emprunt, étudiant et livre, reliées par des clés étrangères."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Une base relationnelle évite de dupliquer les informations et garantit que les données restent cohérentes entre elles."
        ],
        [
         "Comment je l'ai fait",
-        "Étude comparative des formats de stockage : fichiers plats (CSV, JSON) pour des données légères sans relations complexes, bases de données relationnelles (SQLite) pour des données structurées. Implémentation de lectures/écritures de fichiers JSON en Python avec le module json."
+        "Création du schéma <code>ctp</code>, clés primaires, clés étrangères avec <code>ON UPDATE CASCADE</code> et <code>ON DELETE RESTRICT</code> ou <code>CASCADE</code> selon le cas, vérification avec <code>\\d</code> puis insertion de données."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Choisir entre une solution simple (fichier JSON) et une solution robuste (base de données) selon les contraintes du projet. J'ai retenu que la complexité de la solution doit être proportionnelle aux besoins réels."
+        "Mes difficultés",
+        "Choisir pour chaque relation s'il faut supprimer en cascade ou interdire la suppression."
        ],
        [
-        "Comment je ferais autrement",
-        "Évaluer dès le départ les critères de choix (volume de données, fréquence d'accès, relations entre données) pour éviter de devoir migrer d'un format à un autre en cours de projet."
+        "Ce que j'en ai appris",
+        "<code>RESTRICT</code> empêche de supprimer un enregistrement encore référencé par une autre table, <code>CASCADE</code> supprime aussi les lignes liées : c'est un choix à justifier selon le besoin."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "Je dessinerais le schéma relationnel avant de créer les tables."
        ]
       ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
+      "proofs": [
+       {
+        "title": "CTP Bases de données (PostgreSQL)",
+        "pdf": "assets/pdf/but1/CTP_BDD_PostgreSQL.pdf"
+       }
+      ]
      },
      {
       "code": "AC13.06",
       "title": "S'intégrer dans un environnement propice au développement et au travail collaboratif",
+      "sources": [
+       "Traitement de données",
+       "SAÉ 2.02"
+      ],
+      "status": "ok",
       "blocks": [
        [
-        "Ce que j'ai fait & Pourquoi",
-        "J'ai utilisé Git et GitHub pour versionner l'intégralité du développement de ce portfolio, en travaillant dans un environnement propice au développement avec gestion de versions et traçabilité des modifications."
+        "Ce que j'ai fait",
+        "J'ai mené deux projets en binôme avec Augustin Denneulin : le programme de traitement de données en Python et la SAÉ 2.02."
+       ],
+       [
+        "Pourquoi je l'ai fait",
+        "Travailler à deux demande de s'organiser et de partager le travail pour avancer en même temps."
        ],
        [
         "Comment je l'ai fait",
-        "Initialisation d'un dépôt Git local (git init), suivi des modifications avec git add et git commit avec messages descriptifs, synchronisation avec le dépôt distant GitHub (git push). Activation de GitHub Pages pour le déploiement automatique du site à chaque push sur la branche main."
+        "Pour le projet Python : planning sous forme de diagramme de Gantt, dossier de projet avec documentation, README, notice d'utilisation et fichier requirements.txt. Pour la SAÉ : diaporama complété à chaque séance."
        ],
        [
-        "Difficultés & Apprentissages",
-        "Comprendre la distinction entre dépôt local et distant, et gérer les situations de divergence. J'ai retenu le flux de travail standard : add → commit → push, et l'importance de messages de commit clairs."
+        "Mes difficultés",
+        "Se répartir le travail sans que l'un attende l'autre."
        ],
        [
-        "Comment je ferais autrement",
-        "Adopter une stratégie de branches (feature branches) plutôt que de travailler directement sur main, et utiliser les Pull Requests pour valider les modifications avant de les intégrer."
+        "Ce que j'en ai appris",
+        "Un README et un fichier de dépendances permettent à quelqu'un d'autre de lancer le projet facilement."
+       ],
+       [
+        "Ce que je ferais autrement",
+        "J'utiliserais un dépôt Git pour partager le code au lieu de s'envoyer des fichiers."
        ]
       ],
-      "proofs": [],
-      "status": "ok",
-      "sources": []
+      "proofs": [
+       {
+        "title": "Projet Traitement de données (Python)",
+        "pdf": "assets/pdf/but1/Traitement_Donnees_Python.pdf"
+       },
+       {
+        "title": "SAÉ 2.02 : Mesurer et caractériser un signal (diaporama)",
+        "pdf": "assets/pdf/but1/SAE22_Analyse_Spectrale.pdf"
+       }
+      ]
      }
     ]
    },
