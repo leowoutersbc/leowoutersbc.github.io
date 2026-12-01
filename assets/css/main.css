@@ -711,3 +711,108 @@ img { max-width: 100%; height: auto; display: block; }
 .modal-xl {
     max-width: 90%;
 }
+
+/*--------------------------------------------------------------
+# CV : frise chronologique
+--------------------------------------------------------------*/
+.resume .cv-intro {
+  font-style: italic;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 30px;
+}
+.resume .cv-timeline {
+  position: relative;
+  padding-left: 32px;
+}
+.resume .cv-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+.resume .cv-item {
+  position: relative;
+  margin-bottom: 34px;
+}
+.resume .cv-item:last-child { margin-bottom: 0; }
+.resume .cv-item::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--background-color);
+  border: 3px solid var(--accent-color);
+}
+.resume .cv-item.current::before {
+  background: var(--accent-color);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+.resume .cv-date {
+  display: inline-block;
+  font-family: var(--nav-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  padding: 2px 12px;
+  border-radius: 50px;
+}
+.resume .cv-type {
+  font-family: var(--nav-font);
+  font-size: 13px;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  margin-left: 8px;
+}
+.resume .cv-item h4 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 10px 0 2px;
+}
+.resume .cv-place {
+  font-style: italic;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+  margin-bottom: 8px;
+}
+.resume .cv-item ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.resume .cv-item li {
+  padding-bottom: 6px;
+  list-style: disc;
+}
+.resume .cv-side {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+.resume .cv-side h5 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.resume .cv-side h5:not(:first-child) { margin-top: 16px; }
+.resume .cv-side h5 i,
+.resume .cv-side p i { color: var(--accent-color); margin-right: 4px; }
+.resume .cv-side p { margin-bottom: 6px; }
+.resume .cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.resume .cv-tags span {
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  color: var(--accent-color);
+}
